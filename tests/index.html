@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>原生浏览器测试 · 收入记录演示</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; color: #233247; background: #f4f6f8; line-height: 1.6; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left)) max(32px, env(safe-area-inset-bottom)); max-width: 1040px; overflow-wrap: anywhere; }
+    h1 { margin: 0 0 8px; font-size: 25px; }
+    h2 { font-size: 19px; }
+    p { margin: 8px 0 16px; }
+    a { color: #175bcc; }
+    button { min-height: 44px; padding: 10px 20px; border: 0; border-radius: 8px; background: #175bcc; color: white; font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #e3a71a; outline-offset: 3px; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .notice, #summary, details { padding: 16px; border: 1px solid #dbe2ea; border-radius: 10px; background: white; }
+    .notice { border-left: 4px solid #175bcc; }
+    #summary { margin: 16px 0; font-weight: 600; }
+    #results { padding: 0; list-style: none; }
+    #results > li { margin: 8px 0; padding: 12px 14px; background: white; border: 1px solid #dbe2ea; border-left-width: 5px; border-radius: 8px; }
+    #results > .pass { border-left-color: #24845a; }
+    #results > .fail { border-left-color: #bc3440; }
+    .badge { display: inline-block; margin-right: 8px; font-weight: 700; }
+    .pass .badge { color: #126440; }
+    .fail .badge { color: #a31c2a; }
+    .description { display: block; color: #59677a; font-size: 14px; }
+    pre { margin: 8px 0 0; white-space: pre-wrap; font: 13px/1.5 ui-monospace, monospace; color: #a31c2a; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 18px; }
+  </style>
+  <script defer src="../assets/js/config.js"></script>
+  <script defer src="../assets/js/utils.js"></script>
+  <script defer src="../assets/js/data.js"></script>
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="./test.js"></script>
+</head>
+<body>
+  <header>
+    <h1>原生浏览器测试</h1>
+    <p>模拟数据 · 非官方。测试真实业务模块，不加载应用视图，不读取或修改正式 LocalStorage。</p>
+  </header>
+  <main>
+    <p class="notice">本页自动执行隔离测试，所有存储均由内存模拟器注入。每项结果包含实际检查范围；核心契约通过不等同于完整界面或 iPhone 真机验收。确认弹窗、编辑草稿留存、列表截断、滚动和设备兼容性仍需按测试文档验证。</p>
+    <div class="toolbar">
+      <button id="run-tests" type="button">重新运行测试</button>
+      <a href="../index.html?sandbox=1">打开隔离 UI 测试沙箱</a>
+      <a href="../index.html">返回演示应用</a>
+    </div>
+    <div id="summary" role="status" aria-live="polite">等待运行……</div>
+    <p id="environment" class="description"></p>
+    <ol id="results" aria-label="逐项测试结果"></ol>
+    <details>
+      <summary>测试边界与独立验收事项</summary>
+      <p>T01—T32 的自动检查侧重数据初始化、金额、隔离、校验、排序、存储事务和导入导出。涉及取消/二次确认的检查仅证明未提交候选数据不会改写状态；实际按钮及对话框行为应在应用中另行检查。</p>
+      <p>T19 的列表省略与编辑完整展示、T26 的真实应用 DOM 渲染、T27 的界面草稿保留，以及 T33—T44 的布局、Safari、键盘、子路径、网络和隐私检查均不由本页代替。测试报告必须分别记录实际执行结果。</p>
+    </details>
+  </main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="仅在本地浏览器保存的非官方收入与税额模拟管理工具。">
+  <meta name="color-scheme" content="light">
+  <title>年度收入簿 · 模拟演示</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/css/variables.css">
+  <link rel="stylesheet" href="./assets/css/reset.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/utils.js"></script>
+  <script defer src="./assets/js/data.js"></script>
+  <script defer src="./assets/js/storage.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <p id="sandbox-note" class="sandbox-note" hidden>测试沙箱 · 与主应用数据隔离</p>
+      <nav class="navigation" aria-label="视图导航">
+        <button id="back-button" class="text-button" type="button">返回</button>
+        <h1 id="view-title" tabindex="-1">收入纳税明细</h1>
+        <button id="manage-button" class="text-button" type="button">数据管理</button>
+      </nav>
+      <p id="storage-notice" class="notice" role="status" hidden></p>
+    </header>
+
+    <main id="main-content">
+      <section id="detail-view" class="view" aria-label="年度收入与税额明细">
+        <div class="summary" aria-label="当前年度只读汇总">
+          <div class="summary-line"><span>收入合计 <span class="summary-help" aria-hidden="true">?</span>：</span><p><strong id="income-total">0.00</strong><span class="unit">元</span></p></div>
+          <div class="summary-line"><span>已申报税额合计：</span><p><strong id="tax-total">0.00</strong><span class="unit">元</span></p></div>
+        </div>
+        <div id="record-scroll" class="scroll-area" tabindex="0" aria-label="月度记录，可上下滚动">
+          <ul id="record-list" class="record-list"></ul>
+          <div id="empty-state" class="empty-state" hidden><h2>本年度暂无记录</h2><p>可以新增记录，也可以在数据管理中重置本年度。</p></div>
+        </div>
+      </section>
+
+      <section id="years-view" class="view scroll-area page-padding" aria-label="选择年度" hidden>
+        <p class="section-intro">选择一个年度，查看和编辑模拟记录。</p>
+        <ul id="year-list" class="year-list"></ul>
+        <p class="help-text">2022—2028 年均为模拟数据，包含未来年度。</p>
+      </section>
+
+      <section id="edit-view" class="view scroll-area page-padding" aria-label="编辑模拟记录" hidden>
+        <p id="edit-context" class="section-intro"></p>
+        <form id="record-form" novalidate>
+          <div class="form-field"><label for="record-month">月份</label><div class="select-wrap"><select id="record-month" name="month" required></select></div></div>
+          <div class="form-field"><label for="record-type">所得项目小类</label><textarea id="record-type" name="incomeType" rows="2" required></textarea></div>
+          <div class="form-field"><label for="record-employer">扣缴义务人 <span class="label-note">请使用虚构名称</span></label><textarea id="record-employer" name="employer" rows="2" required></textarea></div>
+          <div class="amount-fields">
+            <div class="form-field"><label for="record-income">收入（元）</label><input id="record-income" name="income" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="amount-help"></div>
+            <div class="form-field"><label for="record-tax">税额（元）</label><input id="record-tax" name="tax" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="amount-help"></div>
+          </div>
+          <p id="amount-help" class="help-text">金额为非负数，最多两位小数。收入与税额独立保存，不自动推算税款。</p>
+          <p id="form-error" class="error-message" role="alert" hidden></p>
+          <div class="form-actions"><button id="save-button" class="primary-button" type="submit">保存记录</button><button id="cancel-button" class="secondary-button" type="button">取消</button></div>
+          <button id="delete-button" class="danger-text" type="button">删除这条记录</button>
+        </form>
+      </section>
+
+      <section id="manage-view" class="view scroll-area page-padding" aria-label="数据管理" hidden>
+        <button id="add-button" class="secondary-button full-width" type="button">新增记录</button>
+        <p class="section-intro">数据仅保存在当前浏览器。导出备份可用于本地恢复。</p>
+        <section class="management-card"><h2>本地备份</h2><p>导出全部七个年度。请勿在本工具中录入或备份真实敏感资料。</p><button id="export-button" class="secondary-button full-width" type="button">导出 JSON 备份</button><button id="raw-export-button" class="secondary-button full-width" type="button" hidden>导出原始存储（恢复用）</button></section>
+        <section class="management-card"><h2>导入备份</h2><p>选择不超过 1 MiB 的 JSON 文件。校验通过后会显示记录数，确认后整份替换全部年度。</p><label class="file-label" for="import-file">选择 JSON 文件</label><input id="import-file" type="file" accept=".json,application/json"><p id="import-preview" class="import-preview" hidden></p><div id="import-actions" class="form-actions" hidden><button id="confirm-import-button" class="primary-button" type="button">确认覆盖全部数据</button><button id="cancel-import-button" class="secondary-button" type="button">取消导入</button></div></section>
+        <section class="management-card"><h2>恢复默认数据</h2><p>重置会移除对应范围内的编辑、新增和删除结果。建议先导出备份。</p><button id="reset-year-button" class="secondary-button full-width" type="button">重置当前年度</button><button id="reset-all-button" class="danger-button full-width" type="button">重置全部年度</button></section>
+        <p id="manage-error" class="error-message" role="alert" hidden></p>
+        <p class="help-text">LocalStorage 不加密，不提供跨设备同步。清理浏览器数据或更换访问地址可能导致数据无法恢复。</p>
+      </section>
+    </main>
+    <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+  </div>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <form method="dialog">
+      <p class="dialog-label">模拟数据 · 非官方</p>
+      <h2 id="confirm-title">确认操作</h2>
+      <p id="confirm-message"></p>
+      <div class="form-actions"><button id="dialog-cancel" class="secondary-button" value="cancel" type="submit" autofocus>取消操作</button><button class="primary-button" value="confirm" type="submit">确认操作</button></div>
+    </form>
+  </dialog>
+  <noscript><p class="noscript">请启用 JavaScript 以使用本地模拟记录管理功能。</p></noscript>
+</body>
+</html>
