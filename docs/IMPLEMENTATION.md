@@ -116,6 +116,8 @@ geshuipage/
 
 导航高度为 48px，标题及按钮行高为 24px，三列显式定位确保右按钮隐藏时标题仍居中。导航按钮取消浏览器原生 appearance，返回箭头独立定位，文字左侧占位 13px。html/body 背景统一白色，head 声明白色 theme-color 提示，继续使用真实设备安全区域；不绘制系统状态栏。
 
+针对用户反馈的 iPhone 17 Safari 顶部遮挡和模糊，头部使用 `position: sticky; top: 0`、不透明白底及 `z-index: 2`，主内容用 `z-index: 0` 限定滚动内容层级。移除外框的 `overflow: hidden`，避免给 sticky 创建额外滚动祖先；各视图继续由自身的 `.scroll-area` 裁切和滚动。保留正常布局占位、原有字号和安全区，不加滤镜、缩放或强制硬件加速。主样式引用添加版本查询参数，确保浏览器重新读取新版 CSS；资源路径仍为相对路径。
+
 CSS 统一定义颜色、字号、间距、圆角、分隔线、触控尺寸；使用系统字体栈，例如 -apple-system、BlinkMacSystemFont、PingFang SC、sans-serif。金额可使用 tabular-nums。使用 flex 布局和 min-height: 0 让明细区独立滚动；采用 100vh 回退、100dvh 增强，并结合 env(safe-area-inset-*) 适配设备安全区。设置 viewport-fit=cover，不禁止缩放。所得项目小类、扣缴义务人的列表行拆为标签和名称，名称最大显示宽度为 10em，使用 min-width: 0、单行及省略号；仅 CSS 裁剪，不截断保存的文本，编辑表单仍显示完整值。表单 input 字号至少 16px，金额输入采用 inputmode=decimal；按钮触控区域建议至少 44×44 CSS px。
 
 不要硬编码真实 iPhone 状态栏或模拟系统时间。真实设备字体与渲染存在差异，优先保证易读、稳定和响应式效果。编辑视图须测试软键盘打开后保存按钮可达，并兼顾键盘及辅助技术用户。

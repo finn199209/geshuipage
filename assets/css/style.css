@@ -4,8 +4,9 @@ button, a, input, select, textarea, [tabindex] { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 button { min-height: 44px; font-weight: 500; border-radius: 8px; }
 button:disabled { opacity: .5; cursor: default; }
-.app-shell { width: 100%; max-width: 640px; height: 100vh; height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; background: var(--color-surface); overflow: hidden; }
-.app-header { flex: none; padding: env(safe-area-inset-top, 0px) max(var(--space-page), env(safe-area-inset-right, 0px)) 0 max(var(--space-page), env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--color-line); background: var(--color-surface); }
+.app-shell { width: 100%; max-width: 640px; height: 100vh; height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; background: var(--color-surface); }
+/* Safari needs a viewport-pinned, opaque header; keep its ancestors out of scrolling. */
+.app-header { position: sticky; top: 0; z-index: 2; isolation: isolate; flex: none; padding: env(safe-area-inset-top, 0px) max(var(--space-page), env(safe-area-inset-right, 0px)) 0 max(var(--space-page), env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--color-line); background: var(--color-surface); }
 .sandbox-note { font-size: 13px; color: var(--color-muted); padding-bottom: 4px; }
 .navigation { min-height: 48px; display: grid; grid-template-columns: minmax(70px, 1fr) auto minmax(70px, 1fr); align-items: center; gap: 4px; }
 .navigation h1 { grid-column: 2; grid-row: 1; font-size: 17px; line-height: 24px; font-weight: 400; text-align: center; white-space: nowrap; }
@@ -15,7 +16,7 @@ button:disabled { opacity: .5; cursor: default; }
 #manage-button { grid-column: 3; grid-row: 1; justify-self: end; }
 .text-button { color: var(--color-accent); padding: 0 8px; }
 .notice { padding: 10px 0; max-height: 22vh; overflow-y: auto; font-size: 14px; color: #825400; border-top: 1px solid var(--color-line); overflow-wrap: anywhere; }
-main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+main { position: relative; z-index: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .view { flex: 1; min-height: 0; }
 #detail-view { display: flex; flex-direction: column; }
 .summary { flex: none; padding: 0 var(--space-page); border-top: 12px solid var(--color-background); border-bottom: 12px solid var(--color-background); }
